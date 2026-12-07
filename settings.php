@@ -1,1 +1,6 @@
-
+<?php
+require_once 'includes/auth.php';requireAdmin();$message='';
+if($_SERVER['REQUEST_METHOD']==='POST'){$values=['shop_name'=>trim($_POST['shop_name']??''),'currency'=>'LKR','shop_phone'=>trim($_POST['shop_phone']??''),'shop_address'=>trim($_POST['shop_address']??'')];$q=$pdo->prepare("INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)");foreach($values as $k=>$v)$q->execute([$k,$v]);$message='Settings saved successfully.';}
+$settings=$pdo->query("SELECT setting_key,setting_value FROM settings")->fetchAll(PDO::FETCH_KEY_PAIR);$pageTitle='Settings';require 'includes/header.php';?>
+<div class="panel"><h2>Store details</h2><p class="muted">These details appear on printed receipts.</p><?php if($message):?><div class="alert"><?=e($message)?></div><?php endif;?><form method="post" class="form-card"><div class="field"><label>Store name</label><input name="shop_name" value="<?=e($settings['shop_name']??'MY POS STORE')?>" required></div><div class="field"><label>Phone number</label><input name="shop_phone" value="<?=e($settings['shop_phone']??'')?>"></div><div class="field"><label>Store address</label><textarea name="shop_address" rows="3"><?=e($settings['shop_address']??'')?></textarea></div><button class="btn primary">Save settings</button></form></div>
+<?php require 'includes/footer.php';
