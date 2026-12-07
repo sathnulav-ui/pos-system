@@ -1,1 +1,13 @@
-
+<?php
+require_once 'includes/auth.php'; requireLogin();
+if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['add_product'])){
+ $name=trim($_POST['name']??'');$barcode=trim($_POST['barcode']??'')?:null;$cat=(int)($_POST['category_id']??0);$price=(float)($_POST['price']??0);$cost=(float)($_POST['cost']??0);$stock=(int)($_POST['stock']??0);
+ if($name!==''&&$price>=0&&$stock>=0){$q=$pdo->prepare("INSERT INTO products(name,barcode,category_id,price,cost,stock) VALUES(?,?,?,?,?,?)");$q->execute([$name,$barcode,$cat?:null,$price,$cost,$stock]);header('Location: products.php?added=1');exit;}
+}
+if(isset($_GET['delete'])&&isAdmin()){$q=$pdo->prepare("DELETE FROM products WHERE id=?");$q->execute([(int)$_GET['delete']]);header('Location: products.php');exit;}
+$cats=$pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll();$items=$pdo->query("SELECT p.*,c.name category FROM products p LEFT JOIN categories c ON c.id=p.category_id ORDER BY p.id DESC")->fetchAll();
+$pageTitle='Products';require 'includes/header.php';
+?>
+<div class="panel"><div class="panel-head"><div><h2>Add a product</h2><p>Save an item to your store catalogue</p></div></div><form method="post" class="form-grid"><div class="field"><label>Product name</label><input name="name" required></div><div class="field"><label>Barcode (optional)</label><input name="barcode"></div><div class="field"><label>Category</label><select name="category_id"><option value="">Uncategorised</option><?php foreach($cats as $c):?><option value="<?=$c['id']?>"><?=e($c['name'])?></option><?php endforeach;?></select></div><div class="field"><label>Selling price (Rs.)</label><input type="number" name="price" min="0" step=".01" required></div><div class="field"><label>Cost price (Rs.)</label><input type="number" name="cost" min="0" step=".01" value="0"></div><div class="field"><label>Opening stock</label><input type="number" name="stock" min="0" value="0"></div><div><button class="btn primary" name="add_product">＋ Add product</button></div></form></div>
+<div class="panel"><div class="panel-head"><div><h2>Product catalogue</h2><p><?=count($items)?> products</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Barcode</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody><?php foreach($items as $p):?><tr><td><b><?=e($p['name'])?></b></td><td><?=e($p['barcode']??'—')?></td><td><?=e($p['category']??'—')?></td><td>Rs. <?=number_format($p['price'],2)?></td><td><?=$p['stock']?></td><td><?php if(isAdmin()):?><a class="text-link" data-confirm="Delete this product?" href="?delete=<?=$p['id']?>">Delete</a><?php endif;?></td></tr><?php endforeach;?><?php if(!$items):?><tr><td colspan="6" class="empty">No products added yet.</td></tr><?php endif;?></tbody></table></div></div>
+<?php require 'includes/footer.php';
