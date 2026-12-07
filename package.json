@@ -1,0 +1,27 @@
+{
+  "name": "vihan-pos",
+  "version": "1.0.0",
+  "description": "VIHAN POS online Windows desktop application",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "lk.vihan.pos",
+    "productName": "VIHAN POS",
+    "directories": { "output": "dist" },
+    "files": ["electron/**/*", "desktop/**/*", "package.json"],
+    "win": { "target": ["nsis"], "icon": "desktop/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
