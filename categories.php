@@ -1,1 +1,7 @@
-
+<?php
+require_once 'includes/auth.php';requireLogin();
+if($_SERVER['REQUEST_METHOD']==='POST'){$name=trim($_POST['name']??'');if($name!==''){$q=$pdo->prepare("INSERT INTO categories(name) VALUES(?)");$q->execute([$name]);header('Location: categories.php');exit;}}
+if(isset($_GET['delete'])&&isAdmin()){$q=$pdo->prepare("DELETE FROM categories WHERE id=?");$q->execute([(int)$_GET['delete']]);header('Location: categories.php');exit;}
+$rows=$pdo->query("SELECT c.*,COUNT(p.id) product_count FROM categories c LEFT JOIN products p ON p.category_id=c.id GROUP BY c.id ORDER BY c.name")->fetchAll();$pageTitle='Categories';require 'includes/header.php';?>
+<div class="panel"><h2>Add category</h2><form method="post" class="actions"><input name="name" placeholder="Category name" required><button class="btn primary">＋ Add</button></form></div><div class="panel"><div class="panel-head"><h2>All categories</h2></div><div class="table-wrap"><table><thead><tr><th>Category</th><th>Products</th><th></th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><b><?=e($r['name'])?></b></td><td><?=$r['product_count']?></td><td><?php if(isAdmin()):?><a class="text-link" data-confirm="Delete category?" href="?delete=<?=$r['id']?>">Delete</a><?php endif;?></td></tr><?php endforeach;?></tbody></table></div></div>
+<?php require 'includes/footer.php';
