@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIHAN POS</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<aside class="sidebar"><div class="brand"><b>V</b><span>VIHAN <strong>POS</strong><small>ONLINE RETAIL</small></span></div>
+<nav><button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button><button class="nav" data-view="products">▤ <span>Products</span></button><button class="nav" data-view="customers">♙ <span>Customers</span></button><button class="nav" data-view="sales">▣ <span>Sales</span></button><button class="nav" data-view="settings">⚙ <span>Settings</span></button></nav>
+<div class="connection" id="connection">● Not connected</div></aside>
+<main><header><div><small>SMART RETAIL MANAGEMENT</small><h1 id="page-title">Dashboard</h1></div><div id="user-area">Online POS</div></header>
+<section id="setup" class="panel setup"><h2>Connect your Supabase database</h2><p>Enter your Supabase Project URL and publishable (anon) key. Never enter your service_role key here.</p><label>Project URL</label><input id="supabase-url" placeholder="https://your-project.supabase.co"><label>Publishable / anon key</label><input id="supabase-key" placeholder="sb_publishable_... or anon key"><button id="connect" class="primary">Connect database</button><p class="hint">First create your Supabase project and run the SQL file supplied in the GitHub repository.</p></section>
+<section id="auth" class="panel hidden"><h2>Sign in</h2><p>Use an account created in Supabase Authentication.</p><label>Email</label><input id="email" type="email" placeholder="you@example.com"><label>Password</label><input id="password" type="password" placeholder="Password"><button id="signin" class="primary">Sign in</button><p id="auth-message" class="hint"></p></section>
+<section id="app" class="hidden"><div id="view"></div></section>
+</main><script src="app.js"></script></body></html>
