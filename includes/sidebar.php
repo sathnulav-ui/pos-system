@@ -1,1 +1,3 @@
-
+<aside class="sidebar"><a class="brand" href="dashboard.php"><span class="brand-mark">P</span><span>VIHAN <b>POS</b><small>SMART RETAIL</small></span></a><nav class="nav">
+<a href="dashboard.php">▦ <span>Dashboard</span></a><a href="pos.php">▣ <span>New Sale</span></a><a href="products.php">▤ <span>Products</span></a><a href="categories.php">▧ <span>Categories</span></a><a href="customers.php">♙ <span>Customers</span></a><a href="sales.php">▥ <span>Sales History</span></a><a href="reports.php">◷ <span>Reports</span></a><a href="settings.php">⚙ <span>Settings</span></a>
+</nav><div class="sidebar-bottom"><span class="online-dot"></span> System ready</div></aside>
