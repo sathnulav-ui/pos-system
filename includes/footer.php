@@ -1,1 +1,1 @@
-
+</main><footer class="footer">VIHAN POS · Simple, smart retail management</footer></div></div><script src="js/app.js"></script></body></html>
