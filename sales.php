@@ -1,1 +1,4 @@
-
+<?php
+require_once 'includes/auth.php';requireLogin();$rows=$pdo->query("SELECT s.*,c.name customer FROM sales s LEFT JOIN customers c ON c.id=s.customer_id ORDER BY s.id DESC LIMIT 200")->fetchAll();$pageTitle='Sales History';require 'includes/header.php';?>
+<div class="panel"><div class="panel-head"><div><h2>Transactions</h2><p>Latest 200 sales</p></div><a class="btn primary" href="pos.php">＋ New sale</a></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Method</th><th>Total</th><th>Paid</th><th></th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><b><?=e($r['invoice_no'])?></b></td><td><?=e($r['customer']?:'Walk-in')?></td><td><?=e($r['created_at'])?></td><td><?=e($r['payment_method'])?></td><td>Rs. <?=number_format($r['total'],2)?></td><td>Rs. <?=number_format($r['paid_amount'],2)?></td><td><a class="text-link" href="receipts.php?id=<?=$r['id']?>">View receipt</a></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="7" class="empty">No transactions recorded.</td></tr><?php endif;?></tbody></table></div></div>
+<?php require 'includes/footer.php';
