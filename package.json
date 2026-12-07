@@ -16,7 +16,7 @@
     "productName": "VIHAN POS",
     "directories": { "output": "dist" },
     "files": ["electron/**/*", "desktop/**/*", "package.json"],
-    "win": { "target": ["nsis"], "icon": "desktop/icon.ico" },
+    "win": { "target": ["nsis"] },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
